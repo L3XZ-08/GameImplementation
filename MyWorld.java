@@ -39,5 +39,7 @@ public class MyWorld extends World
         addObject(bee4,1049,481);
         Bee bee5 = new Bee();
         addObject(bee5,1057,403);
+        GuardBee guardBee = new GuardBee();
+        addObject(guardBee,1128,111);
     }
 }

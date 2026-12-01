@@ -37,11 +37,11 @@ public class Bendo extends Actor
     {
         if (Greenfoot.isKeyDown("W") )
         {
-            move(4);
+            move(6);
         }
         if (Greenfoot.isKeyDown("S"))
         {
-            move(-3);
+            move(-4);
         }   
     }
 

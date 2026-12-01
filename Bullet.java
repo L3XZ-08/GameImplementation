@@ -23,6 +23,9 @@ public class Bullet extends Actor
     {
         move(20);
         Bee bee = (Bee)getOneIntersectingObject(Bee.class);
+         if (isAtEdge()) {
+        getWorld().removeObject(this);
+        }
         if (bee != null)
         {
             bee.takeDamage(damageBull);
