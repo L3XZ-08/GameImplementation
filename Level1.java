@@ -17,8 +17,8 @@ public class Level1 extends World
     public Level1()
     {    
         // Create a new world with 600x400 cells with a cell size of 1x1 pixels.
-        super(800, 500, 1); 
-        showTextWithBigBlackFont("Welcome to Level 1!" , 400,50);
+        super(1200, 800, 1);
+        showTextWithBigBlackFont("Welcome to Level 1!" , 500,75);
 
         prepare();
     }
@@ -27,7 +27,7 @@ public class Level1 extends World
         GreenfootImage bg = getBackground();
         Font font = new Font(30);
         bg.setFont(font);
-        bg.setColor(Color.BLACK);
+        bg.setColor(Color.WHITE);
         bg.drawString(message,x,y);
 
     }
@@ -56,6 +56,21 @@ public class Level1 extends World
         Bee bee7 = new Bee();
         addObject(bee7,389,120);
         bee6.setLocation(222,135);
+        bee3.setLocation(1103,617);
+        bee2.setLocation(1122,414);
+        bee.setLocation(1133,235);
+        bee7.setLocation(1143,117);
+        bee6.setLocation(1113,334);
+        bee5.setLocation(1136,64);
+        bee4.setLocation(1192,712);
+        bee4.setLocation(1144,719);
+        bendo.setLocation(637,884);
+        bendo.setLocation(503,474);
+        bendo.setLocation(444,784);
+        bendo.setLocation(12,399);
+        bendo.setLocation(79,409);
+        bendo.setLocation(107,406);
+        bendo.setLocation(209,404);
     }
 }
 
