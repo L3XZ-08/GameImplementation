@@ -8,6 +8,12 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class HealthBar extends Actor
 {
+    private int health = 100;
+    private int maxHealth = 100;
+   
+    public HealthBar(){
+        
+    }
     /**
      * Act - do whatever the HealthBar wants to do. This method is called whenever
      * the 'Act' or 'Run' button gets pressed in the environment.
@@ -17,3 +23,4 @@ public class HealthBar extends Actor
         // Add your action code here.
     }
 }
+

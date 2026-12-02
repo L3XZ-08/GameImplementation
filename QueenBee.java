@@ -20,12 +20,10 @@ public class QueenBee extends Actor
     public void act()
     {
         timer++;
-        if (timer >= 440) // ~8 seconds at default speed
+        if (timer >= 220) // ~8 seconds at default speed
         {
             getWorld().addObject(new Bee(), getX(), getY());
-            getWorld().addObject(new Bee(), getX(), getY());
-            getWorld().addObject(new Bee(), getX(), getY());
-            getWorld().addObject(new Bee(), getX(), getY());
+
             timer = 0;
         }
     }

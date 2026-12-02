@@ -9,7 +9,7 @@ import java.util.List;
  */
 public class Bee extends Actor
 {
-    private int health = 50;
+    private int health = 60;
     private int damageBee = 15;
     private int attackCooldown = 0;
     private int cooldownDuration = 60;

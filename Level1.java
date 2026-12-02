@@ -71,6 +71,28 @@ public class Level1 extends World
         bendo.setLocation(79,409);
         bendo.setLocation(107,406);
         bendo.setLocation(209,404);
+        HealthBar healthBar = new HealthBar();
+        addObject(healthBar,226,758);
+        healthBar.setLocation(228,756);
+        Bee bee8 = new Bee();
+        addObject(bee8,1129,499);
+        bee8.setLocation(1127,537);
+        bee3.setLocation(1095,658);
+        bee4.setLocation(1165,752);
+        bee3.setLocation(1122,711);
+        bee8.setLocation(1177,614);
+        bee3.setLocation(1070,634);
+        bee4.setLocation(1138,741);
+        bee2.setLocation(1148,436);
+        bee6.setLocation(1046,341);
+        bee.setLocation(1095,281);
+        bee3.setLocation(991,660);
+        removeObject(bee3);
+        bee8.setLocation(1123,666);
+        bee2.setLocation(1123,410);
+        bee6.setLocation(1021,330);
+        bee.setLocation(1092,276);
+        bee5.setLocation(1132,136);
     }
 }
 

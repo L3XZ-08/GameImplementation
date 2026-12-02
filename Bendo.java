@@ -9,9 +9,8 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
 public class Bendo extends Actor
 {   
     private int gunReloadTime;              
-    private int reloadDelayCount;          
-    private int shotsFired; 
-    private int health = 100;
+    private int reloadDelayCount;           
+    public int health = 100;
     private int damageBee = 20;
     private int invulnTimer = 0;
     private final int INVULN_DURATION = 120; 
@@ -22,7 +21,6 @@ public class Bendo extends Actor
         image.scale(50, 50);
         gunReloadTime = 5;
         reloadDelayCount = 0;
-        shotsFired = 0;
     }       
 
     /**
