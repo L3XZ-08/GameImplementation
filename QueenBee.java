@@ -8,6 +8,7 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class QueenBee extends Actor
 {
+    private int timer = 0;
     public QueenBee(){
         GreenfootImage image = getImage();
         image.scale(100, 100);
@@ -18,6 +19,14 @@ public class QueenBee extends Actor
      */
     public void act()
     {
-        // Add your action code here.
+        timer++;
+        if (timer >= 440) // ~8 seconds at default speed
+        {
+            getWorld().addObject(new Bee(), getX(), getY());
+            getWorld().addObject(new Bee(), getX(), getY());
+            getWorld().addObject(new Bee(), getX(), getY());
+            getWorld().addObject(new Bee(), getX(), getY());
+            timer = 0;
+        }
     }
 }

@@ -1,5 +1,5 @@
 import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
-
+import java.util.List;
 /**
  * Write a description of class Grenade here.
  * 
@@ -8,12 +8,35 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class Grenade extends Actor
 {
+    private long spawnTime;
+    private int speed = 5;
+    private int explosionRadius = 150;
+    private int damage = 100;
+    public Grenade(int rotation) {
+        setRotation(rotation);
+        spawnTime = System.currentTimeMillis();
+    }
     /**
      * Act - do whatever the Grenade wants to do. This method is called whenever
      * the 'Act' or 'Run' button gets pressed in the environment.
      */
     public void act()
     {
-        // Add your action code here.
+        if (speed > 0) {
+            move(speed);
+        }
+
+        if (System.currentTimeMillis() - spawnTime >= 1000) {
+            explode();
+        }
+    }
+    private void explode(){
+        List<Bee> targets = getObjectsInRange(explosionRadius, Bee.class);
+        
+        for (Bee bee : targets) {
+            bee.takeDamage(damage);
+        }
+        getWorld().removeObject(this);
     }
 }
+

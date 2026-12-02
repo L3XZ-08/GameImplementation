@@ -13,6 +13,9 @@ public class Bendo extends Actor
     private int shotsFired; 
     private int health = 100;
     private int damageBee = 20;
+    private int invulnTimer = 0;
+    private final int INVULN_DURATION = 120; 
+    private boolean canThrow = true;
     public Bendo()
     {
         GreenfootImage image = getImage();
@@ -31,8 +34,12 @@ public class Bendo extends Actor
         move();
         aim();
         shoot();
+         if (invulnTimer > 0) {
+            invulnTimer--;
+        }
+        checkEnemyDamage();
+        checkThrow();
     }
-
     public void move()
     {
         if (Greenfoot.isKeyDown("W") )
@@ -44,7 +51,6 @@ public class Bendo extends Actor
             move(-4);
         }   
     }
-
     public void aim()
     {
         MouseInfo mouse = Greenfoot.getMouseInfo();
@@ -53,7 +59,6 @@ public class Bendo extends Actor
             turnTowards(mouse.getX(), mouse.getY());
         }
     }
-
     public void shoot()
     {
         if (Greenfoot.mouseClicked(null))
@@ -63,13 +68,31 @@ public class Bendo extends Actor
             bullet.setRotation(getRotation());
         }
     }
-    public void takeDamage(int damageBee)
-    {
-        health = health - damageBee;
-        if (health <= 0)
-        {
-            getWorld().removeObject(this);
+    private void checkEnemyDamage() {
+        if (invulnTimer == 0 && isTouching(Bee.class)) {
+            takeDamage(1);
         }
     }
-} 
-
+    public void takeDamage(int damageBee)
+    {
+        health -= damageBee;
+        invulnTimer = INVULN_DURATION;
+        if (health <= 0)
+        {
+            World world = getWorld();
+            if (world != null) {
+                world.removeObject(this);
+            }
+        }
+    }
+    private void checkThrow() {
+        if (Greenfoot.isKeyDown("B")) {
+            if (canThrow) {
+                getWorld().addObject(new Grenade(getRotation()), getX(), getY());
+                canThrow = false; 
+            }
+        } else {
+            canThrow = true;
+        }
+    } 
+}

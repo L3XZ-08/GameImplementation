@@ -10,7 +10,9 @@ import java.util.List;
 public class Bee extends Actor
 {
     private int health = 50;
-    private int damageBee = 20;
+    private int damageBee = 15;
+    private int attackCooldown = 0;
+    private int cooldownDuration = 60;
     private int damageBull = 15;
     private int speed = 4;
     /**
@@ -20,17 +22,20 @@ public class Bee extends Actor
     public void act()
     {
         attack();
-        Bendo bendo = (Bendo)getOneIntersectingObject(Bendo.class);
-        if (bendo != null)
-        {
-            bendo.takeDamage(damageBee);
+        if (attackCooldown > 0) {
+            attackCooldown--;
         }
+        dealDamageToBendo();
     }
     public void takeDamage(int damage)
     {
         health = health - damageBull;
         if (health <= 0)
         {
+            getWorld().removeObject(this);
+        }
+        health -= damage;
+        if (health <= 0) {
             getWorld().removeObject(this);
         }
     }
@@ -42,6 +47,18 @@ public class Bee extends Actor
             Actor target = targets.get(0);
             turnTowards(target.getX(), target.getY());
             move(speed);
+        }
+    }
+    private void dealDamageToBendo()
+    {
+        if (attackCooldown ==0)
+        {
+            Bendo bendo = (Bendo) getOneIntersectingObject(Bendo.class);
+            if(bendo != null) 
+            {
+                bendo.takeDamage(damageBee);
+                attackCooldown = cooldownDuration;
+            }
         }
     }
 }
