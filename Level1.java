@@ -23,19 +23,24 @@ public class Level1 extends World
         prepare();
     }
     public void act(){
-         if (getObjects(Bee.class).isEmpty())
+        if (getObjects(Bee.class).isEmpty())
         {
-        Greenfoot.setWorld(new Level2());
+            Greenfoot.setWorld(new Level2());
         }
-    }
+        if (getObjects(Bendo.class).isEmpty())
+        {
+            Greenfoot.setWorld(new GameOver());
+        }
+        }
     public void showTextWithBigBlackFont(String message,int x, int y){
         GreenfootImage bg = getBackground();
         Font font = new Font(30);
         bg.setFont(font);
         bg.setColor(Color.WHITE);
         bg.drawString(message,x,y);
-
+        
     }
+    
     /**
      * Prepare the world for the start of the program.
      * That is: create the initial objects and add them to the world.
@@ -97,6 +102,12 @@ public class Level1 extends World
         bee6.setLocation(1021,330);
         bee.setLocation(1092,276);
         bee5.setLocation(1132,136);
+        healthBar.setLocation(165,748);
+        healthBar.setLocation(161,760);
+        healthBar.setLocation(160,760);
+        healthBar.setLocation(166,756);
+        healthBar.setLocation(180,750);
+        healthBar.setLocation(172,752);
     }
 }
 

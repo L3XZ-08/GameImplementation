@@ -19,6 +19,16 @@ public class Level3 extends World
         super(1200, 800, 1); 
         prepare();
     }
+     public void act(){
+        if (getObjects(Bee.class).isEmpty()&& getObjects(GuardBee.class).isEmpty())
+        {
+        Greenfoot.setWorld(new GameWorldWon());
+        }
+         if (getObjects(Bendo.class).isEmpty())
+        {
+            Greenfoot.setWorld(new GameOver());
+        }
+    }
     /**
      * Prepare the world for the start of the program.
      * That is: create the initial objects and add them to the world.
@@ -54,5 +64,7 @@ public class Level3 extends World
         addObject(bee6,1060,735);
         Bee bee7 = new Bee();
         addObject(bee7,975,400);
+        HealthBar healthBar = new HealthBar();
+        addObject(healthBar,170,747);
     }
 }

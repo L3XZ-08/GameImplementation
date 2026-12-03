@@ -27,7 +27,6 @@ public class SplashScreen extends World
     public void  act()
 
     {
-        // Start game when ENTER is pressed
         if ("enter".equals(Greenfoot.getKey()))
         {
             Greenfoot.setWorld(new Level1());
