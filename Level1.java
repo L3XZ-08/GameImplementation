@@ -117,6 +117,16 @@ public class Level1 extends World
         addObject(bee11,1068,526);
         bendo.setLocation(149,403);
         bee5.setLocation(1141,54);
+        Bee bee12 = new Bee();
+        addObject(bee12,1042,104);
+        Bee bee13 = new Bee();
+        addObject(bee13,1148,235);
+        Bee bee14 = new Bee();
+        addObject(bee14,1057,430);
+        Bee bee15 = new Bee();
+        addObject(bee15,1171,584);
+        Bee bee16 = new Bee();
+        addObject(bee16,1033,711);
     }
 }
 

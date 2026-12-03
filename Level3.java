@@ -15,8 +15,8 @@ public class Level3 extends World
      */
     public Level3()
     {    
-        // Create a new world with 600x400 cells with a cell size of 1x1 pixels.
         super(1200, 800, 1); 
+        showTextWithBigBlackFont("Welcome to Level 3! Queen Bee spawns in Bee's every 3 seconds.", 175,75);
         prepare();
     }
      public void act(){
@@ -29,7 +29,13 @@ public class Level3 extends World
             Greenfoot.setWorld(new GameOver());
         }
     }
-    
+     public void showTextWithBigBlackFont(String message,int x, int y){
+        GreenfootImage bg = getBackground();
+        Font font = new Font(30);
+        bg.setFont(font);
+        bg.setColor(Color.WHITE);
+        bg.drawString(message,x,y);
+    }
     /**
      * Prepare the world for the start of the program.
      * That is: create the initial objects and add them to the world.

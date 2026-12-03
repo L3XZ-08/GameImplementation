@@ -82,5 +82,16 @@ public class Level2 extends World
         GuardBee guardBee5 = new GuardBee();
         addObject(guardBee5,1024,415);
         removeObject(healthBar);
+        Bee bee = new Bee();
+        addObject(bee,1109,190);
+        Bee bee2 = new Bee();
+        addObject(bee2,1142,584);
+        Bee bee3 = new Bee();
+        addObject(bee3,1013,680);
+        Bee bee4 = new Bee();
+        addObject(bee4,1034,182);
+        Bee bee5 = new Bee();
+        addObject(bee5,969,337);
+        bee5.setLocation(1120,382);
     }
 }
