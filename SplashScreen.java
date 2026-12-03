@@ -8,6 +8,7 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class SplashScreen extends World
 {
+    private GreenfootSound bgMusic = new GreenfootSound("intro.mp3");
     /**
      * Constructor for objects of class SplashScreen.
      * 
@@ -22,6 +23,7 @@ public class SplashScreen extends World
         bg.setColor(Color.WHITE);
         bg.setFont(new Font("Arial",true, false, 28));
         bg.drawString("PRESS ENTER TO START", 250, 575);
+        bgMusic.playLoop();
     }
 
     public void  act()
@@ -29,6 +31,7 @@ public class SplashScreen extends World
     {
         if ("enter".equals(Greenfoot.getKey()))
         {
+            bgMusic.stop();
             Greenfoot.setWorld(new Level1());
         }
     }

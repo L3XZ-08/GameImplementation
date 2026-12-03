@@ -8,7 +8,7 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class GameOver extends World
 {
-
+    private GreenfootSound bgMusic = new GreenfootSound("lostgame.mp3");
     /**
      * Constructor for objects of class GameOver.
      * 
@@ -20,6 +20,7 @@ public class GameOver extends World
         showTextWithBigBlackFont("YOU HAVE DIED." , 400,105);
         showTextWithBigBlackFont("Press space to try again" , 300,775);
         prepare();
+        bgMusic.playLoop();
     }
     public void showTextWithBigBlackFont(String message,int x, int y){
         GreenfootImage bg = getBackground();
@@ -29,9 +30,9 @@ public class GameOver extends World
         bg.drawString(message,x,y);
     }
     public void act(){
-        Greenfoot.playSound("lostgame.mp3");
         if (Greenfoot.isKeyDown("space"))
         {
+            bgMusic.stop();
             Greenfoot.setWorld(new Level1());
         }
     }

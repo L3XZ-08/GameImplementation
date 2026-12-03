@@ -17,6 +17,7 @@ public class Level2 extends World
     {    
         // Create a new world with 600x400 cells with a cell size of 1x1 pixels.
         super(1200, 800, 1); 
+        showTextWithBigBlackFont("Welcome to Level 2! Be aware of Guard Bees, One fatal stung and you're out!", 100,75);
         prepare();
     }
      public void act(){
@@ -29,6 +30,15 @@ public class Level2 extends World
             Greenfoot.setWorld(new GameOver());
         }
     }
+    public void showTextWithBigBlackFont(String message,int x, int y){
+        GreenfootImage bg = getBackground();
+        Font font = new Font(30);
+        bg.setFont(font);
+        bg.setColor(Color.WHITE);
+        bg.drawString(message,x,y);
+        
+    }
+    
     /**
      * Prepare the world for the start of the program.
      * That is: create the initial objects and add them to the world.
@@ -60,5 +70,17 @@ public class Level2 extends World
         healthBar.setLocation(34,754);
         healthBar.setLocation(148,730);
         healthBar.setLocation(162,754);
+        bendo.setLocation(79,422);
+        GuardBee guardBee2 = new GuardBee();
+        addObject(guardBee2,1121,76);
+        GuardBee guardBee3 = new GuardBee();
+        addObject(guardBee3,1136,716);
+        GuardBee guardBee4 = new GuardBee();
+        addObject(guardBee4,1124,261);
+        guardBee.setLocation(1128,472);
+        guardBee4.setLocation(1095,289);
+        GuardBee guardBee5 = new GuardBee();
+        addObject(guardBee5,1024,415);
+        removeObject(healthBar);
     }
 }

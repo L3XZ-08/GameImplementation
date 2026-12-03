@@ -7,9 +7,7 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  * @version (a version number or a date)
  */
 public class Bendo extends Actor
-{   
-    private int gunReloadTime;              
-    private int reloadDelayCount;           
+{              
     public int health = 100;
     private int damageBee = 20;
     private int invulnTimer = 0;
@@ -21,8 +19,6 @@ public class Bendo extends Actor
     {
         GreenfootImage image = getImage();
         image.scale(50, 50);
-        gunReloadTime = 5;
-        reloadDelayCount = 0;
     }       
 
     /**

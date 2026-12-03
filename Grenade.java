@@ -36,6 +36,11 @@ public class Grenade extends Actor
         for (Bee bee : targets) {
             bee.takeDamage(damage);
         }
+        List<GuardBee> target = getObjectsInRange(explosionRadius, GuardBee.class);
+        
+        for (GuardBee guardBee : target) {
+            guardBee.takeDamage(damage);
+        }
         World world = getWorld();
         world.addObject(new Explosion(), getX(), getY());
         Greenfoot.playSound("explosion.wav");

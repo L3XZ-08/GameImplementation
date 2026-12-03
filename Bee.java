@@ -27,7 +27,7 @@ public class Bee extends Actor
         }
         dealDamageToBendo();
     }
-    public void takeDamage(int damage)
+    public void takeDamage(int damageBull)
     {
         health = health - damageBull;
         if (health <= 0)

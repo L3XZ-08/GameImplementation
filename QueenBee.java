@@ -9,6 +9,8 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
 public class QueenBee extends Actor
 {
     private int timer = 0;
+    private int health = 120;
+    private int damageBull = 15;
     public QueenBee(){
         GreenfootImage image = getImage();
         image.scale(100, 100);
@@ -20,11 +22,20 @@ public class QueenBee extends Actor
     public void act()
     {
         timer++;
-        if (timer >= 220) // ~8 seconds at default speed
+        if (timer >= 160)
         {
             getWorld().addObject(new Bee(), getX(), getY());
 
             timer = 0;
+        }
+    }
+    public void takeDamage(int damageBull)
+    {
+        health = health - damageBull;
+        if (health <= 0)
+        {
+            getWorld().removeObject(this);
+            Greenfoot.playSound("dead.wav");
         }
     }
 }

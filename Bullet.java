@@ -38,6 +38,14 @@ public class Bullet extends Actor
             getWorld().removeObject(this);
             return;
         }
+        QueenBee queenBee = (QueenBee)getOneIntersectingObject(QueenBee.class);
+        if (queenBee != null)
+        {
+            Greenfoot.playSound("hit.wav");
+            queenBee.takeDamage(damageBull);
+            getWorld().removeObject(this);
+            return;
+        }
          if (isAtEdge()) {
         getWorld().removeObject(this);
         return;

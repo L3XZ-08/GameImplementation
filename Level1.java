@@ -19,7 +19,7 @@ public class Level1 extends World
         // Create a new world with 600x400 cells with a cell size of 1x1 pixels.
         super(1200, 800, 1);
         showTextWithBigBlackFont("Welcome to Level 1! Eliminate all the Bees!" , 350,75);
-
+        showTextWithBigBlackFont("Press B to throw Grenade." , 450,750);
         prepare();
     }
     public void act(){
@@ -108,6 +108,15 @@ public class Level1 extends World
         healthBar.setLocation(166,756);
         healthBar.setLocation(180,750);
         healthBar.setLocation(172,752);
+        removeObject(healthBar);
+        Bee bee9 = new Bee();
+        addObject(bee9,1029,207);
+        Bee bee10 = new Bee();
+        addObject(bee10,1117,540);
+        Bee bee11 = new Bee();
+        addObject(bee11,1068,526);
+        bendo.setLocation(149,403);
+        bee5.setLocation(1141,54);
     }
 }
 
