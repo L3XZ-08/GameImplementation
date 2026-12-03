@@ -18,11 +18,16 @@ public class Level1 extends World
     {    
         // Create a new world with 600x400 cells with a cell size of 1x1 pixels.
         super(1200, 800, 1);
-        showTextWithBigBlackFont("Welcome to Level 1!" , 500,75);
+        showTextWithBigBlackFont("Welcome to Level 1! Eliminate all the Bees!" , 350,75);
 
         prepare();
     }
-
+    public void act(){
+         if (getObjects(Bee.class).isEmpty())
+        {
+        Greenfoot.setWorld(new Level2());
+        }
+    }
     public void showTextWithBigBlackFont(String message,int x, int y){
         GreenfootImage bg = getBackground();
         Font font = new Font(30);
@@ -31,7 +36,6 @@ public class Level1 extends World
         bg.drawString(message,x,y);
 
     }
-
     /**
      * Prepare the world for the start of the program.
      * That is: create the initial objects and add them to the world.

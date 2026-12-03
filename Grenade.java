@@ -11,7 +11,7 @@ public class Grenade extends Actor
     private long spawnTime;
     private int speed = 5;
     private int explosionRadius = 150;
-    private int damage = 100;
+    private int damage = 200;
     public Grenade(int rotation) {
         setRotation(rotation);
         spawnTime = System.currentTimeMillis();
@@ -36,7 +36,11 @@ public class Grenade extends Actor
         for (Bee bee : targets) {
             bee.takeDamage(damage);
         }
+        World world = getWorld();
+        world.addObject(new Explosion(), getX(), getY());
+        Greenfoot.playSound("explosion.wav");
         getWorld().removeObject(this);
     }
+    
 }
 

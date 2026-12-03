@@ -15,6 +15,8 @@ public class Bendo extends Actor
     private int invulnTimer = 0;
     private final int INVULN_DURATION = 120; 
     private boolean canThrow = true;
+    private long lastThrowTime = 0;
+    private final int COOLDOWN = 1000;
     public Bendo()
     {
         GreenfootImage image = getImage();
@@ -64,6 +66,7 @@ public class Bendo extends Actor
             Bullet bullet = new Bullet();
             getWorld().addObject(bullet, this.getX(), this.getY());
             bullet.setRotation(getRotation());
+            Greenfoot.playSound("shot.wav");
         }
     }
     private void checkEnemyDamage() {
@@ -84,9 +87,10 @@ public class Bendo extends Actor
         }
     }
     private void checkThrow() {
-        if (Greenfoot.isKeyDown("B")) {
+        if (Greenfoot.isKeyDown("B") && System.currentTimeMillis() - lastThrowTime >= COOLDOWN) {
             if (canThrow) {
                 getWorld().addObject(new Grenade(getRotation()), getX(), getY());
+                lastThrowTime = System.currentTimeMillis();
                 canThrow = false; 
             }
         } else {

@@ -9,17 +9,12 @@ import java.util.*;
  */
 public class Explosion extends Actor
 {
-    private final static int IMAGE_COUNT= 8;
-
-    private static GreenfootImage[] images;
-
-    private int imageNo = 0;
-    
-    private int increment=1;
-    
+    private int timer = 30;  
     public Explosion()
     {
-        setImage(images[0]);
+        setImage("explosion.png");
+        GreenfootImage image = getImage();
+        image.scale(100, 100);
     }
     /**
      * Act - do whatever the Explosion wants to do. This method is called whenever
@@ -27,17 +22,11 @@ public class Explosion extends Actor
      */
     public void act()
     {
-    setImage(images[imageNo]);
-
-    imageNo += increment;
-    if (imageNo >= IMAGE_COUNT) {
-            increment = -increment;
-            imageNo += increment;
-     }
-        
-    if (imageNo < 0) {
+        timer--;
+        if (timer <= 0)
+        {
             getWorld().removeObject(this);
-    }
+        }
     }
     }
 

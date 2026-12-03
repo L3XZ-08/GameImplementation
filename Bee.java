@@ -9,7 +9,7 @@ import java.util.List;
  */
 public class Bee extends Actor
 {
-    private int health = 60;
+    private int health = 45;
     private int damageBee = 15;
     private int attackCooldown = 0;
     private int cooldownDuration = 60;
@@ -33,10 +33,7 @@ public class Bee extends Actor
         if (health <= 0)
         {
             getWorld().removeObject(this);
-        }
-        health -= damage;
-        if (health <= 0) {
-            getWorld().removeObject(this);
+            Greenfoot.playSound("dead.wav");
         }
     }
     public void attack()

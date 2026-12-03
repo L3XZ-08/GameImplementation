@@ -9,7 +9,7 @@ import java.util.List;
  */
 public class GuardBee extends Actor
 {
-    private int health = 100; 
+    private int health = 75; 
     private int damageGuard = 35;
     private int speed = 3;
     private int damageBull = 15;
@@ -37,7 +37,8 @@ public class GuardBee extends Actor
         if (health <= 0)
         {
             getWorld().removeObject(this);
-       }
+            Greenfoot.playSound("dead.wav");
+        }
     }
     public void attack()
     {
